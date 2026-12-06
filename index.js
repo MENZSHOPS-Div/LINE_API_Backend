@@ -34,6 +34,7 @@ app.use(express.json());
 const LINE_API_URL = "https://api.line.me/v2/bot/message/push";
 const TOKEN = process.env.CHANNEL_ACCESS_TOKEN;
 const userId = process.env.USER_ID;
+const ORDER_DASHBOARD_URL = "https://www.menzshops.com/Dashboard";
 
 app.post("/push", async (req, res) => {
   const { message } = req.body;
@@ -47,7 +48,43 @@ app.post("/push", async (req, res) => {
       LINE_API_URL,
       {
         to: userId,
-        messages: [{ type: "text", text: message }],
+        messages: [
+          { type: "text", text: message },
+          {
+            type: "flex",
+            altText: "ตรวจสอบออเดอร์",
+            contents: {
+              type: "bubble",
+              body: {
+                type: "box",
+                layout: "vertical",
+                contents: [
+                  {
+                    type: "text",
+                    text: "ตรวจสอบออเดอร์",
+                    weight: "bold",
+                    size: "md",
+                  },
+                ],
+              },
+              footer: {
+                type: "box",
+                layout: "vertical",
+                contents: [
+                  {
+                    type: "button",
+                    style: "primary",
+                    action: {
+                      type: "uri",
+                      label: "ตรวจสอบออเดอร์",
+                      uri: ORDER_DASHBOARD_URL,
+                    },
+                  },
+                ],
+              },
+            },
+          },
+        ],
       },
       {
         headers: {
